@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Rule Based Resume Screening</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>📄 Rule‑Based Resume Screening</h1>
+
+        <form action="/analyze" method="POST" enctype="multipart/form-data">
+            <label>Upload Resume (PDF / Image)</label>
+            <input type="file" name="resume" required>
+
+            <label>Job Description (Normal English)</label>
+            <textarea name="job_description" rows="6" required></textarea>
+
+            <button type="submit">Analyze Resume</button>
+        </form>
+
+        {% if required %}
+        <p><b>Required Skills Detected:</b> {{ required }}</p>
+        {% endif %}
+
+        {% if result %}
+        <div class="result">
+            <h2>{{ result }}</h2>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>
